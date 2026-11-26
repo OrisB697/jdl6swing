@@ -111,11 +111,7 @@ final class MainFrame extends JFrame implements EditorView {
         progress.setStringPainted(true);
         progress.setVisible(false);
         cancel.setVisible(false);
-        cancel.addActionListener(e -> {
-            if (worker != null) {
-                worker.cancel(true);
-            }
-        });
+        cancel.addActionListener(e -> cancelAnalysis());
         job.add(progress);
         job.add(cancel);
         var panel = new JPanel(new BorderLayout(8, 2));
@@ -194,6 +190,9 @@ final class MainFrame extends JFrame implements EditorView {
                 return job.run(this::isCancelled, this::setProgress);
             }
             @Override protected void done() {
+                if (worker != this) {
+                    return;
+                }
                 busy(false, false);
                 worker = null;
                 try {
@@ -236,10 +235,16 @@ final class MainFrame extends JFrame implements EditorView {
 
     private void exit() {
         if (!fileBusy && presenter.mayDiscard()) {
-            if (worker != null) {
-                worker.cancel(true);
-            }
+            cancelAnalysis();
             dispose();
+        }
+    }
+
+    private void cancelAnalysis() {
+        if (worker != null && worker.cancel(true)) {
+            worker = null;
+            busy(false, false);
+            showStatus("Анализ отменён");
         }
     }
 
