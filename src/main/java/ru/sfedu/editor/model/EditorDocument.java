@@ -14,6 +14,10 @@ public final class EditorDocument {
         return text.toString();
     }
 
+    public int length() {
+        return text.length();
+    }
+
     public int wordCount() {
         return words;
     }
