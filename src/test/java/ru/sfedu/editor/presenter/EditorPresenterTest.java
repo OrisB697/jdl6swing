@@ -75,8 +75,8 @@ class EditorPresenterTest {
     @Test
     void newOpenAndSaveUpdateDocumentState() {
         presenter.open(Path.of("вход.txt"), new TextFile("абв", "\r\n", true));
-        presenter.insert(3, 3, "\n");
-        assertEquals(new TextFile("абв\n", "\r\n", true), presenter.fileToSave());
+        presenter.insert(3, 3, "\nстрока");
+        assertEquals(new TextFile("абв\nстрока", "\r\n", true), presenter.fileToSave());
         presenter.saved(Path.of("итог.txt"));
         assertTrue(presenter.mayDiscard());
         assertEquals("итог.txt", view.title);
